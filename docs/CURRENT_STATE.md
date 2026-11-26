@@ -1665,3 +1665,7 @@ Mantener este documento como snapshot actual, no como diario infinito.
 Los detalles exhaustivos de un bloque pueden vivir en un documento específico, pero este archivo siempre debe permitir que otro agente entienda en pocos minutos:
 
 **dónde estamos, qué está cerrado, qué no debe tocar, qué falta y qué sigue.**
+
+### Fitness V2 — actualización de preview del portfolio
+
+Se reemplazó el WebP del proyecto Fitness por el archivo aprobado con el Hero de EWS Fitness V2 en la notebook (1448 × 1086; 88.276 bytes frente a 128.630). Solo la imagen de Fitness usa `object-fit: contain` para conservar el encuadre completo en la tarjeta existente. La geometría, el hover, el copy y el destino de la demo no cambian.

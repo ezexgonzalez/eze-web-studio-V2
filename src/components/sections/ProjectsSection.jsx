@@ -9,7 +9,7 @@ import arrowRightMobile from '../../assets/projects/arrow-right-mobile.svg'
 import arrowUpRight from '../../assets/projects/arrow-up-right.svg'
 
 function ProjectPreview({ project }) {
-  return project?.preview ? <img className="project-preview" src={project.preview} alt="" /> : null
+  return project?.preview ? <img className="project-preview" data-project={project.id} src={project.preview} alt="" /> : null
 }
 
 // An injectable dataset permits isolated interaction QA; App always uses approved data.
