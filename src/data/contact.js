@@ -2,10 +2,7 @@
 export const contact = {
   eyebrow: 'CONTACTO',
   heading: ['¿Tenés una idea', 'en mente?'],
-  description: [
-    'Contame qué necesitás y vemos si una landing page',
-    'es la solución adecuada para tu negocio.',
-  ],
+  description: ['Contame qué necesitás. No hace falta que tengas definido qué tipo de página querés.'],
   ctaLabel: 'HABLEMOS',
   emailLabel: 'Email',
   instagramLabel: 'Instagram',

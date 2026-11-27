@@ -1669,3 +1669,9 @@ Los detalles exhaustivos de un bloque pueden vivir en un documento específico, 
 ### Fitness V2 — actualización de preview del portfolio
 
 Se reemplazó el WebP del proyecto Fitness por el archivo aprobado con el Hero de EWS Fitness V2 en la notebook (1448 × 1086; 88.276 bytes frente a 128.630). Solo la imagen de Fitness usa `object-fit: contain` para conservar el encuadre completo en la tarjeta existente. La geometría, el hover, el copy y el destino de la demo no cambian.
+
+### Website Copy V2 — rama de revisión
+
+Copy aprobado para el posicionamiento de diseño y desarrollo web personalizado. FAQ: ocho preguntas, primera abierta, y etiqueta «PREGUNTAS» / «Preguntas» con el destino #faq sin cambios. Se conservaron los destinos de contacto, la preview Fitness V2, las animaciones, Privacidad y 404. Ajustes locales: ancho de «Resultado posible» y columna «Preguntas» en escritorio.
+
+OG V2: imagen aprobada 1200 × 630, convertida a PNG sin cambiar píxeles, en /og-image-v2.png para evitar caché y preservar el enlace anterior. La URL canónica de la nueva imagen se habilitará al publicar. QA de la rama: lint/build, pruebas automatizadas y Chromium a 320, 390, 768, 1024, 1280, 1440 y 1920 px de ancho. Main y producción quedan fuera de este cambio.

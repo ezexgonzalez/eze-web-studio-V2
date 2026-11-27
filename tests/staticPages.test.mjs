@@ -21,30 +21,30 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
   let vite
   try {
     const home = await load('/', 200)
-    const approvedTitle = 'Diseño y desarrollo de landing pages | Eze Web Studio'
+    const approvedTitle = 'Diseño y desarrollo web personalizado | Eze Web Studio'
     assert.equal(home.title, approvedTitle)
     assert.equal(home.querySelector('meta[property="og:title"]').content, approvedTitle)
     assert.equal(home.querySelector('meta[name="twitter:title"]').content, approvedTitle)
     assert.equal(home.querySelector('link[rel="canonical"]').href, 'https://ezewebstudio.com.ar/')
     const social = {
-      'og:image': 'https://ezewebstudio.com.ar/og-image.png',
+      'og:image': 'https://ezewebstudio.com.ar/og-image-v2.png',
       'og:image:width': '1200', 'og:image:height': '630', 'og:image:type': 'image/png',
-      'og:image:alt': 'Eze Web Studio — Diseño y desarrollo de landing pages',
+      'og:image:alt': 'Eze Web Studio: Diseño y desarrollo web personalizado',
       'twitter:card': 'summary_large_image',
-      'twitter:image': 'https://ezewebstudio.com.ar/og-image.png',
-      'twitter:image:alt': 'Eze Web Studio — Diseño y desarrollo de landing pages',
+      'twitter:image': 'https://ezewebstudio.com.ar/og-image-v2.png',
+      'twitter:image:alt': 'Eze Web Studio: Diseño y desarrollo web personalizado',
     }
     for (const [key, value] of Object.entries(social)) {
       const tags = home.querySelectorAll(`meta[${key.startsWith('og:') ? 'property' : 'name'}="${key}"]`)
       assert.equal(tags.length, 1, key)
       assert.equal(tags[0].content, value, key)
     }
-    const image = await fetch(base + '/og-image.png')
+    const image = await fetch(base + '/og-image-v2.png')
     assert.equal(image.status, 200)
     assert.match(image.headers.get('content-type'), /^image\/png/)
     const imageBytes = Buffer.from(await image.arrayBuffer())
-    assert.deepEqual(imageBytes, await readFile('public/og-image.png'))
-    assert.deepEqual(imageBytes, await readFile('dist/og-image.png'))
+    assert.deepEqual(imageBytes, await readFile('public/og-image-v2.png'))
+    assert.deepEqual(imageBytes, await readFile('dist/og-image-v2.png'))
     assert.equal(imageBytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
     assert.equal(imageBytes.readUInt32BE(16), 1200)
     assert.equal(imageBytes.readUInt32BE(20), 630)

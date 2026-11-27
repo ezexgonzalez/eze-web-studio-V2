@@ -8,14 +8,17 @@ import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 const approved = [
-  ['precio', '¿Cuánto cuesta una landing page?', 'El precio depende del contenido, las funcionalidades y el alcance del proyecto. Contame qué necesitás y te preparo una propuesta con el precio y lo que incluye.'],
-  ['antes-de-empezar', '¿Qué necesito tener antes de empezar?', 'Con contarme sobre tu negocio y qué querés lograr ya podemos empezar. Si tenés textos, fotos o identidad visual, genial. Si no, vemos juntos qué hace falta.'],
-  ['tiempos', '¿Cuánto tarda una landing page?', 'Depende del alcance y de los materiales disponibles. Antes de comenzar te comparto un plazo estimado para que sepas qué esperar.'],
-  ['cambios', '¿Puedo pedir cambios durante el proceso?', 'Sí. Antes de empezar acordamos las instancias de revisión y los ajustes incluidos, para que el proceso sea claro desde el principio.'],
-  ['publicacion', '¿La página queda lista para publicar?', 'Sí, la landing se entrega preparada para salir online. Definimos previamente los detalles de dominio, hosting y publicación según lo que necesites.'],
+  ['tipos', '¿Qué tipo de páginas web hacen?', 'Podemos evaluar páginas para negocios, sitios institucionales, catálogos para mostrar productos, portfolios y otros proyectos web. Definimos qué podemos hacer según las necesidades de cada proyecto.'],
+  ['precio', '¿Cuánto cuesta una página web?', 'El precio depende de lo que necesitás mostrar y de cómo debe funcionar tu página. Primero conocemos tu proyecto y después te presentamos una propuesta con el precio y lo que incluye.'],
+  ['antes-de-empezar', '¿Qué necesito para empezar?', 'No necesitás conocimientos técnicos. Contanos sobre tu negocio y qué querés lograr. Si tenés fotos, textos o un logo, los usamos como punto de partida.'],
+  ['tiempos', '¿Cuánto tiempo lleva hacer una página web?', 'Depende del proyecto y del material disponible. Antes de comenzar acordamos un plazo estimado para que sepas qué esperar.'],
+  ['renovacion', '¿Y si ya tengo una página web?', 'Podemos revisar la que ya tenés y evaluar si conviene renovarla o desarrollar una nueva, según su estado y lo que necesites.'],
+  ['dominio', '¿Qué pasa con el dominio de mi página?', 'El dominio es la dirección de tu web. Te ayudamos a registrarlo a tu nombre o a conectar el que ya tengas. Su costo y renovación se acuerdan por separado.'],
+  ['administracion', '¿Tengo que pagar todos los meses?', 'El desarrollo se paga una vez. La administración mensual es opcional: también podemos entregarte la página publicada en una cuenta a tu nombre. El dominio y otros costos se acuerdan aparte.'],
+  ['cambios', '¿Puedo pedir cambios después?', 'Sí. Antes de empezar acordamos las revisiones incluidas. Después de publicar, podés solicitar otros cambios, que se presupuestan por separado o se realizan según el plan contratado.'],
 ]
 
-test('08T exact FAQ content, single-open/native focus/ARIA and approved contact/nav destinations', async () => {
+test('Website Copy V2 exact FAQ content, single-open/native focus/ARIA and approved contact/nav destinations', async () => {
   const { JSDOM } = await import(process.env.EWS_QA_JSDOM || 'jsdom')
   const dom = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true, url: 'http://localhost/' })
   const previous = new Map()
@@ -39,9 +42,9 @@ test('08T exact FAQ content, single-open/native focus/ARIA and approved contact/
     await act(async () => root.render(React.createElement(React.StrictMode, null,
       React.createElement(FAQSection), React.createElement(ContactSection))))
     const buttons = [...document.querySelectorAll('.faq-toggle')]
-    assert.equal(buttons.length, 5)
+    assert.equal(buttons.length, 8)
     const panels = [...document.querySelectorAll('.faq-panel')]
-    assert.equal(panels.length, 5)
+    assert.equal(panels.length, 8)
     const open = () => buttons.filter(button => button.getAttribute('aria-expanded') === 'true')
     function verifyPanels(selected) {
       buttons.forEach((button, index) => {
@@ -58,14 +61,14 @@ test('08T exact FAQ content, single-open/native focus/ARIA and approved contact/
     }
     assert.equal(open().length, 1); verifyPanels(0)
     await act(async () => buttons[0].click()); verifyPanels(-1)
-    for (let index = 0; index < 5; index++) {
+    for (let index = 0; index < buttons.length; index++) {
       buttons[index].focus()
       assert.equal(document.activeElement, buttons[index])
       await act(async () => buttons[index].click())
       assert.equal(open().length, 1); assert.equal(open()[0], buttons[index])
       assert.equal(document.activeElement, buttons[index]); verifyPanels(index)
     }
-    await act(async () => buttons[4].click()); verifyPanels(-1); assert.equal(open().length, 0)
+    await act(async () => buttons.at(-1).click()); verifyPanels(-1); assert.equal(open().length, 0)
 
     const cta = document.querySelector('.contact-cta')
     const links = [...document.querySelectorAll('.contact-detail-value a')]
@@ -99,7 +102,7 @@ test('08T exact FAQ content, single-open/native focus/ARIA and approved contact/
     appDom.window.close()
     await act(async () => root.unmount()); mounted = false
     assert.equal(errors.length, 0, errors.join('\n'))
-    console.log('PASS FAQ exact5answers/DOMsingle-open/focus/ARIA/inert; exact contact links; Navbar/Hero anchors; no legacy runtime copy. Not browser keyboard/layout or external-client launch QA.')
+    console.log('PASS FAQ exact8answers/DOMsingle-open/focus/ARIA/inert; exact contact links; Navbar/Hero anchors; no legacy runtime copy. Not browser keyboard/layout or external-client launch QA.')
   } finally {
     if (mounted) await act(async () => root.unmount())
     await server.close(); console.error = oldError; dom.window.close()

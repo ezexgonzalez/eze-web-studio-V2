@@ -16,7 +16,7 @@ export const navigation = {
   links: [
     { label: 'PROYECTOS', href: anchors.proyectos },
     { label: 'ESTUDIO', href: anchors.estudio },
-    { label: 'FAQ', href: anchors.faq },
+    { label: 'PREGUNTAS', href: anchors.faq },
   ],
   cta: { label: 'HABLEMOS', href: anchors.contacto, external: false },
 }
@@ -24,6 +24,6 @@ export const navigation = {
 export const footerNavigation = [
   { label: 'Proyectos', href: anchors.proyectos },
   { label: 'Estudio', href: anchors.estudio },
-  { label: 'FAQ', href: anchors.faq },
+  { label: 'Preguntas', href: anchors.faq },
   { label: 'Contacto', href: anchors.contacto },
 ]

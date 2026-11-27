@@ -4,7 +4,7 @@ import fitnessPreview from '../assets/projects/fitness-preview.webp'
 export const projectsSection = {
   eyebrow: 'PROYECTOS',
   heading: ['Diseño que habla', 'por sí solo.'],
-  intro: ['Landings pensadas para generar interés,', 'transmitir confianza y convertir visitas', 'en oportunidades.'],
+  intro: ['Una muestra de cómo el diseño puede expresar el carácter de un negocio.'],
   cta: 'VER PROYECTO',
   comingSoon: 'MÁS PROYECTOS EN CAMINO',
 }
@@ -12,9 +12,9 @@ export const projectsSection = {
 export const projects = [
   {
     id: 'fitness',
-    category: 'FITNESS',
+    category: 'GIMNASIO',
     title: 'Fuerza con método.',
-    description: 'Demo de landing page para un gimnasio boutique.',
+    description: 'Demo de página web para un gimnasio boutique.',
     url: 'https://eze-demo-gimnasio.vercel.app/',
     preview: fitnessPreview,
     accent: '#FF5A45',

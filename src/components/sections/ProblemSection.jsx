@@ -36,7 +36,7 @@ export function ProblemSection() {
         <div className="problem-result">
           <picture aria-hidden="true"><source media="(min-width: 1200px)" srcSet={trendingDesktop} /><img src={trending} alt="" /></picture>
           <span className="result-divider" aria-hidden="true" />
-          <p className="result-copy"><strong>Resultado:</strong><span>{problem.result}</span></p>
+          <p className="result-copy"><strong>{problem.resultLabel}</strong><span>{problem.result}</span></p>
         </div>
       </div>
     </section>

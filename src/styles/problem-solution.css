@@ -88,7 +88,7 @@
   .problem-result picture, .problem-result img { width: 44px; height: 44px; }
   .result-divider { height: 40px; }
   .result-copy { flex-direction: row; align-items: baseline; gap: 24px; font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-leading); letter-spacing: var(--type-body-lg-tracking); }
-  .result-copy strong { flex: none; width: 128px; font-size: var(--type-label-emphasis-size); line-height: var(--type-label-emphasis-leading); letter-spacing: var(--type-label-emphasis-tracking); }
+  .result-copy strong { flex: none; min-width: 128px; width: max-content; font-size: var(--type-label-emphasis-size); line-height: var(--type-label-emphasis-leading); letter-spacing: var(--type-label-emphasis-tracking); }
 
   .solution-content { --type-display-feature-size: 80px; --type-display-feature-leading: 86px; --type-display-feature-tracking: -.03em; padding: 64px 0 72px; }
   .solution-intro { text-align: center; }

@@ -1,9 +1,9 @@
 export const solution = {
   eyebrow: 'LA SOLUCIÓN',
-  intro: 'Una landing page convierte un mensaje disperso en claridad, confianza y acción.',
+  intro: 'Diseñamos cada página según lo que ofrecés y lo que tus clientes necesitan encontrar.',
   features: [
-    { number: '01', title: 'CLARIDAD', description: ['Tu propuesta se entiende', 'desde el primer vistazo.'] },
-    { number: '02', title: 'CONFIANZA', description: ['La información ordenada reduce', 'dudas y transmite criterio.'] },
-    { number: '03', title: 'ACCIÓN', description: ['El recorrido hace natural', 'dar el siguiente paso.'] },
+    { number: '01', title: 'CLARIDAD', description: ['Tus productos y servicios se encuentran fácilmente.'] },
+    { number: '02', title: 'CONFIANZA', description: ['Tu negocio se presenta con una identidad propia.'] },
+    { number: '03', title: 'ACCIÓN', description: ['Es fácil saber cómo consultar por lo que ofrecés.'] },
   ],
 }

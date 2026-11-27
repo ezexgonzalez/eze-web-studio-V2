@@ -176,7 +176,7 @@ test('real Embla React: controls, keyboard, mouse/touch drag, sync, resize, redu
     await frames(); selected(1)
 
     // Approved single record now has a real preview/demo; fixture null states above remain genuine.
-    assert.equal(projects[0].description, 'Demo de landing page para un gimnasio boutique.')
+    assert.equal(projects[0].description, 'Demo de página web para un gimnasio boutique.')
     await render(projects); await frames()
     assert.equal(findAll('.projects-slide').length, 1)
     assert.equal(find('.projects-pagination').textContent, '01/01')
@@ -218,12 +218,12 @@ test('real Embla React: controls, keyboard, mouse/touch drag, sync, resize, redu
     assert.equal(findAll('.projects-control').length, 0)
     assert.equal(find('.project-preview').getAttribute('src'), singlePreview)
     assert.equal(find('.projects-coming').textContent, 'MÁS PROYECTOS EN CAMINO')
-    // FAQ regression: all five answers are approved in08T.
+    // FAQ regression: all eight answers are approved in Website Copy V2.
     const { FAQSection } = await server.ssrLoadModule('/src/components/sections/FAQSection.jsx')
     await act(async () => root.render(React.createElement(FAQSection)))
     await frames()
     const questions = findAll('.faq-toggle')
-    assert.equal(questions.length, 5)
+    assert.equal(questions.length, 8)
     assert.equal(questions[0].getAttribute('aria-expanded'), 'true')
     assert(questions.every(button => !button.disabled))
     await act(async () => questions[0].click())
