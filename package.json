@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-static.jsx --outDir node_modules/.cache/ews-static --emptyOutDir && node scripts/prerender.mjs",
     "lint": "eslint .",
     "check": "npm run lint && npm run build",
     "preview": "vite preview"

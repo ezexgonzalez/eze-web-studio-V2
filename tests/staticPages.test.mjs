@@ -2,9 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { preview, createServer } from 'vite'
-import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { preview } from 'vite'
 
 test('static privacy/404 pages, actual preview statuses, assets and Footer home/privacy links', async () => {
   const { JSDOM } = await import(process.env.EWS_QA_JSDOM || 'jsdom')
@@ -18,7 +16,6 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
     const dom = new JSDOM(text); doms.push(dom)
     return dom.window.document
   }
-  let vite
   try {
     const home = await load('/', 200)
     const approvedTitle = 'Diseño y desarrollo web personalizado | Eze Web Studio'
@@ -96,19 +93,28 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
         }
       }
     }
-    vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false } })
-    const { Footer } = await vite.ssrLoadModule('/src/components/layout/Footer.jsx')
-    const footerDom = new JSDOM(renderToStaticMarkup(React.createElement(Footer))); doms.push(footerDom)
-    const footer = footerDom.window.document
-    assert.equal(footer.querySelector('.footer-privacy').getAttribute('href'), '/privacidad')
-    assert.equal(footer.querySelector('.footer-privacy').tabIndex, 0)
-    assert.equal(footer.querySelector('.footer-back-to-top').getAttribute('href'), '#inicio')
-    assert.equal(footer.querySelectorAll('.footer-navigation a').length, 4)
-    assert.equal(footer.querySelector('.footer-wordmark').textContent, 'EZE WEB STUDIO')
+    const footer = home.querySelector('footer')
+    assert.equal(footer.querySelector('a[href="/privacidad"]').tabIndex, 0)
+    assert.equal(footer.querySelector('a[href="#inicio"]:last-child').textContent, 'Volver arriba ↑')
+    assert.deepEqual([...footer.querySelectorAll('nav a[href^="#"]')].map((link) => link.hash),
+      ['#proyectos', '#estudio', '#faq', '#contacto'])
+    assert.equal(footer.querySelector('.v3-brand span').textContent, 'EZE WEB STUDIO')
+
+    // Ensure production still includes the landing when scripts are blocked.
+    assert.equal(home.querySelectorAll('main > section').length + home.querySelectorAll('footer').length, 8)
+    assert.equal(home.querySelectorAll('#faq details').length, 8)
+    assert.equal(home.querySelectorAll('#faq details[open]').length, 1)
+    assert.equal(home.querySelectorAll('.v3-project-grid article').length, 1)
+    assert.equal(home.querySelector('.v3-project-card .v3-action').href, 'https://eze-demo-gimnasio.vercel.app/')
+    const photo = await fetch(base + home.querySelector('.v3-project-photo img').getAttribute('src'))
+    assert.equal(photo.status, 200)
+    assert.deepEqual(Buffer.from(await photo.arrayBuffer()), await readFile('src/assets/v3/fitness.jpg'))
+    const pulse = home.querySelector('.v3-pulse')
+    assert.equal(pulse.getAttribute('aria-hidden'), 'true')
+    assert.equal(new Set([...pulse.querySelectorAll('[data-ring]')].map((e) => e.dataset.ring)).size, 9)
     const config = JSON.parse(await readFile('vercel.json', 'utf8'))
     assert.deepEqual(config, { cleanUrls: true })
   } finally {
-    await vite?.close()
     await server.close()
     doms.forEach(dom => dom.window.close())
   }

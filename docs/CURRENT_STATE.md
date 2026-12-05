@@ -6,6 +6,13 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Frontend Implementation Pass 01 (05/12/2026)
+
+- Rama: `website-v3`, basada en `main` `ead0314`. **Implementación lista para revisión de Dirección.** Producción y `main` quedan fuera de este pase.
+- Autoridad actual para esta rama: [handoff V3](https://www.figma.com/design/aw1k9uSQJhmNGeODZY7BC3?node-id=356-84), Desktop `317:45`, Mobile `326:46`. Las notas V2 debajo se conservan como historial.
+- Landing V3 con las ocho secciones, fuentes locales, firma Cyan Pulse y retícula con un solo proyecto real. Privacidad, 404, SEO y Cloudflare Pages conservados. Reproducción del preview, resultados de QA y pendientes: [Website V3 Pass 01](WEBSITE_V3_PASS_01.md).
+
+
 ---
 
 ## 0. Propósito de este documento
