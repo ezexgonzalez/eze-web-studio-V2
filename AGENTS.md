@@ -12,6 +12,10 @@ La base reutilizable que originó el proyecto sigue aportando patrones técnicos
 
 Antes de iniciar cualquier tarea de producción, leer `docs/CURRENT_STATE.md`. Ese archivo concentra el estado vigente, bloques cerrados/pendientes, decisiones de Figma, blockers y el próximo bloque autorizado. Si una tarea cambia el estado del proyecto, actualizar `docs/CURRENT_STATE.md` al cerrar el bloque.
 
+## Guías frontend externas
+
+En Website V3, consultar [Guías frontend EWS](docs/FRONTEND_SKILLS.md) antes de un pase de implementación o refinamiento. El brief, Figma aprobado y los estándares de EWS tienen prioridad.
+
 ## QA visual y browser
 
 - El QA visual/browser final de Eze Web Studio V2 lo realiza Eze manualmente.
