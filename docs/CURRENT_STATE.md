@@ -6,6 +6,11 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Craft & Polish Pass 02 (06/12/2026)
+
+- `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Nuevas entradas preparadas fuera de vista, Hero con entrada de recarga, scroll interno encuadrado por contenido y Estudio ajustado al área disponible bajo el header. Cyan Pulse, reservas Desktop y hover de Contacto conservados.
+- QA de Chromium en siete tamaños, build y 16 pruebas en verde. Ver [implementación, validaciones y límites](CRAFT_POLISH_PASS_02.md).
+
 ## Website V3 — Craft & Polish Pass 01 (06/12/2026)
 
 - `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Estudio ocupa al menos `100svh` con composición centrada y altura intrínseca. Contacto conserva su CTA y suma contraste de hover y flecha.

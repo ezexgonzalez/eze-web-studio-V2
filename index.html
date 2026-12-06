@@ -33,6 +33,13 @@
     <meta name="twitter:description" content="Diseñamos páginas web para negocios y profesionales, adaptadas a su identidad y pensadas para presentar sus productos y servicios con claridad." />
   </head>
   <body>
+    <script>
+      // Prime the first paint only for a normal, motion-enabled visit.
+      if (!location.hash && !scrollY && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('v3-entry');
+        setTimeout(() => document.documentElement.classList.remove('v3-entry'), 1600);
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

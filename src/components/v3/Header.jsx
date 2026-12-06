@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import symbol from '../../assets/v3/symbol.svg'
-import { navigation } from './navigation'
+import { getAnchorTop, navigation } from './navigation'
 import { Arrow } from './primitives.jsx'
 
 export function Brand({ withName = false }) {
@@ -26,8 +26,8 @@ export default function Header() {
     let observer
     const sync = () => {
       observer?.disconnect()
-      const offset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-      const top = Math.min(offset + 1, Math.floor(innerHeight / 2))
+      const height = header.current.offsetHeight
+      const top = Math.round(height + (innerHeight - height) * .44)
       const bottom = Math.max(0, innerHeight - top - 2)
       const current = new Set()
       observer = new IntersectionObserver((entries) => {
@@ -35,7 +35,10 @@ export default function Header() {
           if (intersectionRect.height > 0) current.add(target)
           else current.delete(target)
         })
-        const section = [...current][0]?.id
+        const section = [...current].find((target) => {
+          const rect = target.getBoundingClientRect()
+          return rect.top <= top + 1 && rect.bottom > top + 1
+        })?.id
         setActive(navigation.some(({ id }) => id === section) ? section : '')
       }, { rootMargin: `-${top}px 0px -${bottom}px 0px`, threshold: [0, 0.00001] })
       document.querySelectorAll('#v3-content > section[id], .v3-footer').forEach((section) => observer.observe(section))
@@ -95,6 +98,20 @@ export default function Header() {
   }, [open])
 
   useEffect(() => {
+    let settleTimer
+    let scrolling = false
+    const notify = (target) => document.dispatchEvent(new CustomEvent('v3:anchor-scroll', { detail: target }))
+    function finish() {
+      if (!scrolling) return
+      clearTimeout(settleTimer)
+      scrolling = false
+      notify(null)
+    }
+    function onScroll() {
+      if (!scrolling) return
+      clearTimeout(settleTimer)
+      settleTimer = setTimeout(finish, 120)
+    }
     function navigate(event) {
       if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey) return
@@ -113,12 +130,23 @@ export default function Header() {
       }
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
       target.focus({ preventScroll: true })
-      if (target.id === 'inicio') window.scrollTo({ top: 0 })
-      else target.scrollIntoView({ block: 'start' })
+      const top = getAnchorTop(target, header.current)
+      clearTimeout(settleTimer)
+      scrolling = true
+      notify(target)
+      window.scrollTo({ top })
+      settleTimer = setTimeout(finish, 160)
     }
 
     document.addEventListener('click', navigate)
-    return () => document.removeEventListener('click', navigate)
+    document.addEventListener('scrollend', finish)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      finish()
+      document.removeEventListener('click', navigate)
+      document.removeEventListener('scrollend', finish)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (
