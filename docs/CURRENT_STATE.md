@@ -6,6 +6,13 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Craft & Polish Pass 01 (06/12/2026)
+
+- `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Estudio ocupa al menos `100svh` con composición centrada y altura intrínseca. Contacto conserva su CTA y suma contraste de hover y flecha.
+- La navegación interna mantiene los enlaces nativos como fallback; con JS mueve foco y scroll sin escribir hashes, con 12 px de separación respecto del header. El menú Mobile cierra al seleccionar destino.
+- Dirección reemplazó la restricción anterior: Proyectos Desktop restituye las tres reservas editoriales del master `317:45` (imágenes 310×256 / 310×360 / 310×256 a 1440). Son decorativas, estáticas y sin enlaces; Mobile no las muestra.
+- Las entradas de sección se ejecutan una vez mediante un observador compartido, sin ocultar contenido en reposo ni con movimiento reducido. QA en Chromium: 360/390/430, 768/1024, 1366/1440/1920; offsets, teclado, menú, CTA, sin JS, motion y ausencia de overflow. Safari/iOS físico continúa pendiente de revisión.
+
 ## Website V3 — Frontend Implementation Pass 01 (05/12/2026)
 
 - Rama: `website-v3`, basada en `main` `ead0314`. **Implementación lista para revisión de Dirección.** Producción y `main` quedan fuera de este pase.

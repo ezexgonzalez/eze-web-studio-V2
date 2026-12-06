@@ -3,9 +3,9 @@ import symbol from '../../assets/v3/symbol.svg'
 import { navigation } from './navigation'
 import { Arrow } from './primitives.jsx'
 
-export function Brand({ withName = false, onClick }) {
+export function Brand({ withName = false }) {
   return (
-    <a className="v3-brand" href="#inicio" onClick={onClick} aria-label="Eze Web Studio — Inicio">
+    <a className="v3-brand" href="#inicio" aria-label="Eze Web Studio — Inicio">
       <img src={symbol} alt="" width="30" height="28" />
       {withName && <span>EZE WEB STUDIO</span>}
     </a>
@@ -19,13 +19,15 @@ export default function Header() {
   const details = useRef(null)
   const trigger = useRef(null)
   const panel = useRef(null)
+  const releaseMenu = useRef(null)
 
   useEffect(() => {
     if (!window.IntersectionObserver || !window.ResizeObserver) return
     let observer
     const sync = () => {
       observer?.disconnect()
-      const top = Math.min(header.current.offsetHeight, Math.floor(innerHeight / 2))
+      const offset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      const top = Math.min(offset + 1, Math.floor(innerHeight / 2))
       const bottom = Math.max(0, innerHeight - top - 2)
       const current = new Set()
       observer = new IntersectionObserver((entries) => {
@@ -82,25 +84,47 @@ export default function Header() {
     locked.forEach((element) => { element.inert = true })
     document.addEventListener('keydown', keyboard)
     media.addEventListener('change', closeOnDesktop)
-    return () => {
+    releaseMenu.current = () => {
       locked.forEach((element) => { element.inert = false })
       document.documentElement.style.overflow = previousOverflow
       document.removeEventListener('keydown', keyboard)
       media.removeEventListener('change', closeOnDesktop)
+      releaseMenu.current = null
     }
+    return () => releaseMenu.current?.()
   }, [open])
 
-  function selectMobile(event) {
-    if (!details.current.open || event.defaultPrevented || event.button ||
-      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    details.current.open = false
-    trigger.current.focus({ preventScroll: true })
-  }
+  useEffect(() => {
+    function navigate(event) {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey) return
+
+      const link = event.target.closest?.('a[href^="#"]')
+      const hash = link?.getAttribute('href')
+      if (!hash || hash === '#' || link.hasAttribute('download') ||
+        (link.target && link.target !== '_self')) return
+      const target = document.getElementById(hash.slice(1))
+      if (!target || !document.getElementById('v3-content').contains(target)) return
+
+      event.preventDefault()
+      if (details.current.open) {
+        details.current.open = false
+        releaseMenu.current?.()
+      }
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+      target.focus({ preventScroll: true })
+      if (target.id === 'inicio') window.scrollTo({ top: 0 })
+      else target.scrollIntoView({ block: 'start' })
+    }
+
+    document.addEventListener('click', navigate)
+    return () => document.removeEventListener('click', navigate)
+  }, [])
 
   return (
     <header className="v3-header" ref={header}>
       <div className="v3-wrap v3-header-row">
-        <Brand onClick={selectMobile} />
+        <Brand />
         <nav className="v3-desktop-nav" aria-label="Navegación principal">
           {navigation.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
@@ -116,7 +140,7 @@ export default function Header() {
           <nav className="v3-menu-panel" id="v3-mobile-links" ref={panel} aria-label="Navegación móvil">
             <div className="v3-wrap v3-menu-links">
               {navigation.map(({ id, label }) => (
-                <a key={id} href={`#${id}`} onClick={selectMobile} aria-current={active === id ? 'location' : undefined}>
+                <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
                   <span>{label}</span><Arrow />
                 </a>
               ))}
