@@ -106,7 +106,7 @@ img { display: block; max-width: 100%; }
 .v3-action:active .v3-arrow, .v3-menu-links a:active .v3-arrow { transform: translate(-1px, 1px); transition-duration: 90ms; }
 .v3-action:focus-visible { border-color: var(--accent); }
 
-.v3-hero { min-height: calc(844px - var(--header)); padding-bottom: 80px; }
+
 .v3-hero-content { position: relative; text-align: center; padding-top: 80px; }
 .v3-pulse { position: absolute; width: 60px; height: 65px; top: 7px; left: 50%; translate: -50% 0; color: var(--ink); font: 400 11px/13px var(--mono); white-space: pre; }
 .v3-pulse-row { display: block; }
@@ -160,9 +160,9 @@ img { display: block; max-width: 100%; }
 .v3-about-closing { color: var(--muted); font-size: .9375rem; line-height: 1.4375rem; letter-spacing: -.006em; }
 .v3-about-closing::before { content: ""; display: block; width: 44px; border-top: 1px solid var(--control); margin: 0 auto 24px; }
 
-.v3-faq { padding-block: 80px; }
+.v3-faq { padding-block: clamp(32px, 5svh, 64px); }
 .v3-faq h2 { margin-top: 24px; }
-.v3-faq-list { margin-top: 40px; border-bottom: 1px solid var(--rule); }
+.v3-faq-list { margin-top: clamp(24px, 4svh, 36px); border-bottom: 1px solid var(--rule); }
 .v3-faq-item { border-top: 1px solid var(--rule); --faq-time: 180ms; }
 .v3-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding-block: 10px; font-size: 1.0625rem; font-weight: 500; line-height: 1.5rem; letter-spacing: -.015em; transition: color 140ms var(--settle); }
 .v3-faq-item summary img { flex: 0 0 auto; }
@@ -191,15 +191,24 @@ img { display: block; max-width: 100%; }
 .v3-footer a, .v3-contact-method { transition: color 140ms var(--settle); }
 
 @media (width < 768px) {
+  .v3-hero {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--header));
+    min-height: calc(100dvh - var(--header));
+    padding-block: clamp(20px, 4svh, 40px);
+  }
+  .v3-hero-content { padding-top: 0; }
+  .v3-pulse { position: static; margin: 0 auto 10px; translate: none; }
   .v3-hero .v3-lead { font-optical-sizing: auto; }
+  .v3-about { min-height: auto; padding-block: 60px; }
 }
 
+/* The 360px master puts the signature in the central gap of the header. */
 @media (width < 375px) {
-  .v3-pulse { top: calc(4px - var(--header)); z-index: 6; pointer-events: none; }
-}
-
-/* Keep the compact master’s signature inside the sticky bar at narrow widths. */
-@media (width < 375px) {
+  .v3-hero-content { position: static; }
+  .v3-pulse { position: absolute; top: calc(4px - var(--header)); margin: 0; translate: -50% 0; z-index: 6; pointer-events: none; }
   .v3-header:has(.v3-mobile-menu[open]) + main .v3-pulse { visibility: hidden; }
 }
 
@@ -278,7 +287,7 @@ img { display: block; max-width: 100%; }
   .v3-problem-break { display: initial; }
   .v3-hero { min-height: calc(900px - var(--header)); }
   .v3-hero .v3-lead { max-width: 32.5rem; }
-  .v3-problem, .v3-solution, .v3-about, .v3-faq, .v3-contact, .v3-footer { padding-block: 0; }
+  .v3-problem, .v3-solution, .v3-about, .v3-contact, .v3-footer { padding-block: 0; }
 
   .v3-problem-layout { display: grid; grid-template-areas: "label label" "result result" "intro steps"; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 51px 59px; min-height: 728px; align-content: start; }
   .v3-problem-layout > .v3-label { grid-area: label; }
@@ -343,13 +352,15 @@ img { display: block; max-width: 100%; }
   .v3-about-closing { font-size: 1rem; line-height: 1.5rem; font-weight: 500; letter-spacing: 0; margin-top: clamp(24px, 5.5svh, 64px); }
   .v3-about-closing::before { width: 30px; border-color: var(--rule); margin-bottom: clamp(18px, 3svh, 34px); }
 
-  .v3-faq-layout { min-height: 884px; display: grid; grid-template-columns: 20.73% minmax(0, 1fr); grid-template-areas: "label title" ". list"; align-content: start; padding-block: 68px 55px; }
+  .v3-faq { position: relative; padding-block: clamp(36px, 5.3svh, 64px); }
+  .v3-faq::before { content: ""; position: absolute; inset: 0 0 auto; width: min(1312px, 100% - var(--gutter) * 2); margin-inline: auto; border-top: 1px solid var(--rule); }
+  .v3-faq-layout { border-top: 0; display: grid; grid-template-columns: 20.73% minmax(0, 1fr); grid-template-areas: "label title" ". list"; align-content: start; }
   .v3-faq-layout > .v3-label { grid-area: label; margin-top: 18px; padding-right: 10px; }
   .v3-faq h2 { grid-area: title; margin: 0; }
-  .v3-faq-list { grid-area: list; margin-top: 27px; }
+  .v3-faq-list { grid-area: list; margin-top: clamp(18px, 2.6svh, 27px); }
   .v3-faq-item { --faq-time: 220ms; }
-  .v3-faq-item summary { min-height: 63px; padding-right: 3px; font-size: 1.25rem; line-height: 1.75rem; letter-spacing: 0; }
-  .v3-faq-answer p { max-width: 48.75rem; padding-bottom: 20px; font-size: 1rem; line-height: 1.5rem; letter-spacing: 0; }
+  .v3-faq-item summary { min-height: clamp(52px, 6.2svh, 63px); padding-right: 3px; font-size: 1.25rem; line-height: 1.75rem; letter-spacing: 0; }
+  .v3-faq-answer p { max-width: 48.75rem; padding-bottom: clamp(12px, 1.85svh, 20px); font-size: 1rem; line-height: 1.5rem; letter-spacing: 0; }
 
   .v3-contact { min-height: 0; }
   .v3-contact-layout { display: grid; grid-template-columns: 53% minmax(0, 1fr); grid-template-areas: "label label" "intro actions"; align-content: start; gap: 52px 0; padding-block: 59px 102px; min-height: 600px; }

@@ -178,7 +178,7 @@ function onFaqToggle({ currentTarget: details }) {
 export function FAQ() {
   return (
     <section id="faq" tabIndex={-1} className="v3-faq v3-alt" aria-labelledby="v3-faq-title">
-      <div className="v3-wrap v3-faq-layout v3-edged">
+      <div className="v3-wrap v3-faq-layout v3-edged" data-anchor-content="">
         <Label>PREGUNTAS FRECUENTES</Label>
         <h2 id="v3-faq-title" data-reveal="type">Lo que suele surgir<br />antes de empezar.</h2>
         <div className="v3-faq-list" data-reveal="faq">

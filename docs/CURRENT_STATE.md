@@ -6,6 +6,11 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Viewport & Navigation Refinement (07/12/2026)
+
+- `website-v3` listo para revisión de Dirección. FAQ encuadrada por contenido real; Hero Mobile al viewport dinámico; Estudio Mobile con altura natural. Motion, Cyan Pulse, CTA, Estudio Desktop y resto del diseño conservados. Sin merge ni despliegue.
+- QA en diez tamaños Chromium, build y 16 pruebas en verde. Ver [informe de viewport y navegación](VIEWPORT_NAVIGATION_REFINEMENT.md).
+
 ## Website V3 — Craft & Polish Pass 02 (06/12/2026)
 
 - `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Nuevas entradas preparadas fuera de vista, Hero con entrada de recarga, scroll interno encuadrado por contenido y Estudio ajustado al área disponible bajo el header. Cyan Pulse, reservas Desktop y hover de Contacto conservados.
