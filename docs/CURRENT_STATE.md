@@ -1,12 +1,53 @@
-# Eze Web Studio V2 — Current Production State
+# Eze Web Studio — Current Production State
 
 > Documento canónico de continuidad para todos los agentes que trabajen sobre Eze Web Studio V2.
 >
 > **Leer este archivo antes de iniciar cualquier bloque de producción.**
 >
-> Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
+> Website V3: actualización del 8 de diciembre de 2026 (Argentina).
+
+## Website V3 — Production Cleanup & SEO (08/12/2026)
+
+- Rama `website-v3`, se conserva el freeze visual y de interacción. Limpieza del legado V2, SEO técnico y pruebas reproducibles en CI. Las páginas estáticas y los ejemplos optativos se conservan.
+- [Inventario, rendimiento y QA de producción](WEBSITE_V3_PRODUCTION_QA.md). Quedan la aceptación final de Dirección y las verificaciones posteriores a un eventual deploy. Sin merge ni publicación.
+
+## Website V3 — Interactive Experience Refinement 04 (08/12/2026)
+
+- `website-v3` listo para revisión de Dirección. Reading Sequence reversible y con histéresis; White Bloom Mobile con una sola palabra y sin destinos obsoletos; Lost Signal de 2,2 s, con reentrada y activación cuando la frase está completamente visible. Glass, Cyan Pulse y composición preservados. Sin merge ni despliegue.
+- Ver [implementación y QA](INTERACTIVE_EXPERIENCE_REFINEMENT_04.md).
+
+## Website V3 — Interactive Experience Pass 03 (08/12/2026)
+
+- `website-v3` listo para revisión: dark glass sin cambios de altura y menú opaco, Reading Sequence + Editorial Focus, Lost Signal y White Bloom. Se conservan motion, Cyan Pulse y las correcciones de viewport. Sin merge ni despliegue.
+- Ver [implementación y QA](INTERACTIVE_EXPERIENCE_PASS_03.md).
+
+## Website V3 — Viewport & Navigation Refinement (07/12/2026)
+
+- `website-v3` listo para revisión de Dirección. FAQ encuadrada por contenido real; Hero Mobile al viewport dinámico; Estudio Mobile con altura natural. Motion, Cyan Pulse, CTA, Estudio Desktop y resto del diseño conservados. Sin merge ni despliegue.
+- QA en diez tamaños Chromium, build y 16 pruebas en verde. Ver [informe de viewport y navegación](VIEWPORT_NAVIGATION_REFINEMENT.md).
+
+## Website V3 — Craft & Polish Pass 02 (06/12/2026)
+
+- `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Nuevas entradas preparadas fuera de vista, Hero con entrada de recarga, scroll interno encuadrado por contenido y Estudio ajustado al área disponible bajo el header. Cyan Pulse, reservas Desktop y hover de Contacto conservados.
+- QA de Chromium en siete tamaños, build y 16 pruebas en verde. Ver [implementación, validaciones y límites](CRAFT_POLISH_PASS_02.md).
+
+## Website V3 — Craft & Polish Pass 01 (06/12/2026)
+
+- `website-v3` listo para revisión de Dirección, sin merge ni despliegue. Estudio ocupa al menos `100svh` con composición centrada y altura intrínseca. Contacto conserva su CTA y suma contraste de hover y flecha.
+- La navegación interna mantiene los enlaces nativos como fallback; con JS mueve foco y scroll sin escribir hashes, con 12 px de separación respecto del header. El menú Mobile cierra al seleccionar destino.
+- Dirección reemplazó la restricción anterior: Proyectos Desktop restituye las tres reservas editoriales del master `317:45` (imágenes 310×256 / 310×360 / 310×256 a 1440). Son decorativas, estáticas y sin enlaces; Mobile no las muestra.
+- Las entradas de sección se ejecutan una vez mediante un observador compartido, sin ocultar contenido en reposo ni con movimiento reducido. QA en Chromium: 360/390/430, 768/1024, 1366/1440/1920; offsets, teclado, menú, CTA, sin JS, motion y ausencia de overflow. Safari/iOS físico continúa pendiente de revisión.
+
+## Website V3 — Frontend Implementation Pass 01 (05/12/2026)
+
+- Rama: `website-v3`, basada en `main` `ead0314`. **Implementación lista para revisión de Dirección.** Producción y `main` quedan fuera de este pase.
+- Autoridad actual para esta rama: [handoff V3](https://www.figma.com/design/aw1k9uSQJhmNGeODZY7BC3?node-id=356-84), Desktop `317:45`, Mobile `326:46`. Las notas V2 debajo se conservan como historial.
+- Landing V3 con las ocho secciones, fuentes locales, firma Cyan Pulse y retícula con un solo proyecto real. Privacidad, 404, SEO y Cloudflare Pages conservados. Reproducción del preview, resultados de QA y pendientes: [Website V3 Pass 01](WEBSITE_V3_PASS_01.md).
+
 
 ---
+
+> **Historial V2:** las secciones siguientes y sus documentos de bloques describen la implementación anterior, no el runtime de V3. El contrato de Privacidad y 404 sigue vigente.
 
 ## 0. Propósito de este documento
 
