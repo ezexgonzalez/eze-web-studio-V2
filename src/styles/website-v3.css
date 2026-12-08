@@ -478,7 +478,7 @@ img { display: block; max-width: 100%; }
 /* Reading state and pointer state share the same row treatment. */
 .v3-steps > li {
   position: relative;
-  transition: background-color 260ms var(--settle);
+  transition: background-color 240ms var(--settle);
   background-color: var(--step-surface, transparent);
 }
 .v3-steps > li::after {
@@ -489,7 +489,8 @@ img { display: block; max-width: 100%; }
   background: var(--accent);
   transform: scaleX(var(--step-line, 0));
   transform-origin: left;
-  transition: transform 360ms var(--enter);
+  opacity: var(--step-line, 0);
+  transition: transform 300ms var(--enter), opacity 240ms var(--settle);
   pointer-events: none;
 }
 .v3-steps > li p, .v3-steps .v3-index { transition: color 260ms var(--settle); }
@@ -501,6 +502,8 @@ img { display: block; max-width: 100%; }
   --step-number: var(--accent);
   --step-line: 1;
 }
+
+.v3-solution h2, .v3-principle { cursor: default; }
 
 .v3-principle h3 {
   --white-bloom: 0 0 3px rgb(255 255 255 / 96%), 0 0 11px rgb(255 255 255 / 83%), 0 0 24px rgb(255 255 255 / 68%), 0 0 45px rgb(255 255 255 / 48%), 0 0 72px rgb(255 255 255 / 26%);
@@ -525,14 +528,14 @@ img { display: block; max-width: 100%; }
   .v3-principle:hover h3 { color: #fff; text-shadow: var(--white-bloom); }
 }
 @media (width < 768px) {
-  .v3-principle h3 { transition-duration: 180ms; }
+  .v3-principle h3 { transition-duration: 210ms; }
   .v3-principle .v3-bloom-current { color: #fff; text-shadow: var(--white-bloom); transition-duration: 420ms; }
 }
 
 .v3-lost-signal { position: relative; }
 .v3-signal-band { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .v3-signal-running .v3-signal-text { animation: v3-signal-source 940ms var(--settle); }
+  .v3-signal-running .v3-signal-text { animation: v3-signal-source 2200ms var(--settle); }
   .v3-signal-running .v3-signal-band {
     display: block;
     position: absolute;
@@ -543,7 +546,7 @@ img { display: block; max-width: 100%; }
     --signal-cut: repeating-linear-gradient(90deg, #000 0 .19em, transparent .19em .34em);
     -webkit-mask-image: var(--signal-cut);
     mask-image: var(--signal-cut);
-    animation: v3-signal-fragment 940ms var(--settle);
+    animation: v3-signal-fragment 2200ms var(--settle);
   }
   .v3-signal-band::before { content: attr(data-signal); }
   .v3-signal-band-upper { clip-path: inset(0 -15px 44%); --signal-offset: -.09em; --signal-rise: -.055em; }
@@ -556,13 +559,14 @@ img { display: block; max-width: 100%; }
   }
 }
 @keyframes v3-signal-source {
-  0%, 100% { opacity: 1; }
-  30%, 50% { opacity: .24; }
+  0%, 24%, 88%, 100% { opacity: 1; }
+  40%, 48% { opacity: .27; }
+  67% { opacity: .64; }
 }
 @keyframes v3-signal-fragment {
-  0%, 100% { opacity: 0; translate: 0 0; }
-  30%, 44% { opacity: .75; translate: var(--signal-offset) var(--signal-rise); }
-  72% { opacity: .23; translate: 0 0; }
+  0%, 24%, 88%, 100% { opacity: 0; translate: 0 0; }
+  40%, 48% { opacity: .82; translate: var(--signal-offset) var(--signal-rise); }
+  68% { opacity: .35; translate: calc(var(--signal-offset) * .35) calc(var(--signal-rise) * .35); }
 }
 
 @media (prefers-reduced-motion: reduce) {

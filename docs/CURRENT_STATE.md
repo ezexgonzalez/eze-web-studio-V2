@@ -6,6 +6,11 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Interactive Experience Refinement 04 (08/12/2026)
+
+- `website-v3` listo para revisión de Dirección. Reading Sequence reversible y con histéresis; White Bloom Mobile con una sola palabra y sin destinos obsoletos; Lost Signal de 2,2 s, con reentrada y activación cuando la frase está completamente visible. Glass, Cyan Pulse y composición preservados. Sin merge ni despliegue.
+- Ver [implementación y QA](INTERACTIVE_EXPERIENCE_REFINEMENT_04.md).
+
 ## Website V3 — Interactive Experience Pass 03 (08/12/2026)
 
 - `website-v3` listo para revisión: dark glass sin cambios de altura y menú opaco, Reading Sequence + Editorial Focus, Lost Signal y White Bloom. Se conservan motion, Cyan Pulse y las correcciones de viewport. Sin merge ni despliegue.
