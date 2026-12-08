@@ -1,10 +1,15 @@
-# Eze Web Studio V2 — Current Production State
+# Eze Web Studio — Current Production State
 
 > Documento canónico de continuidad para todos los agentes que trabajen sobre Eze Web Studio V2.
 >
 > **Leer este archivo antes de iniciar cualquier bloque de producción.**
 >
-> Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
+> Website V3: actualización del 8 de diciembre de 2026 (Argentina).
+
+## Website V3 — Production Cleanup & SEO (08/12/2026)
+
+- Rama `website-v3`, se conserva el freeze visual y de interacción. Limpieza del legado V2, SEO técnico y pruebas reproducibles en CI. Las páginas estáticas y los ejemplos optativos se conservan.
+- [Inventario, rendimiento y QA de producción](WEBSITE_V3_PRODUCTION_QA.md). Quedan la aceptación final de Dirección y las verificaciones posteriores a un eventual deploy. Sin merge ni publicación.
 
 ## Website V3 — Interactive Experience Refinement 04 (08/12/2026)
 
@@ -41,6 +46,8 @@
 
 
 ---
+
+> **Historial V2:** las secciones siguientes y sus documentos de bloques describen la implementación anterior, no el runtime de V3. El contrato de Privacidad y 404 sigue vigente.
 
 ## 0. Propósito de este documento
 

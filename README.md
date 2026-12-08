@@ -1,102 +1,35 @@
-# Eze Web Studio V2
+# Eze Web Studio — Website V3
 
-Nueva landing oficial de **Eze Web Studio**.
+Sitio oficial de Eze Web Studio. V3 mantiene **Equilibrio editorial**: composición oscura, Inter, Bodoni Moda e IBM Plex Mono locales y acentos cyan. El nombre del repositorio conserva el sufijo V2 por continuidad.
 
-El proyecto busca combinar una dirección visual minimalista, tecnológica y muy cuidada con una implementación clara, performante y fácil de mantener.
+## Desarrollo
 
-## Stack
+Requisitos: Node.js 22 (22.13 o posterior; versión de CI) o 24 y npm.
 
-- React 19
-- Vite 8
-- Tailwind CSS 4
-- ESLint
+```sh
+npm ci
+npm run dev
+npm run check
+npm test
+npm run preview
+```
 
-## Dirección del proyecto
+`check` ejecuta lint y build. `test` construye el sitio y ejecuta el conjunto de regresión con Node y jsdom, igual que CI. El preview sirve `dist/`.
 
-La identidad de Eze Web Studio parte de:
+## Arquitectura y rutas
 
-- fondo negro / dark neutral;
-- blanco como texto principal;
-- cyan eléctrico como acento;
-- tipografía sans moderna;
-- alto control de spacing;
-- composición CLEAN;
-- tecnología sin estética gamer;
-- detalle visual sin caer en recursos SaaS / IA genéricos.
+- `src/App.jsx` ordena las secciones de V3. `src/components/v3` contiene navegación, contenido y motion. No hay router, carrusel ni motor de partículas en producción.
+- El build prerenderiza la landing y luego React hidrata el HTML; el contenido, los enlaces y los controles nativos siguen disponibles sin JS.
+- `/privacidad` y `404.html` son páginas estáticas con `noindex`. Una ruta inexistente debe servir la página 404 con estado HTTP 404. El preview local valida ese contrato; el hosting final es Cloudflare Pages.
+- `public/` contiene los iconos, la imagen social vigente, `robots.txt` y `sitemap.xml`. La URL canónica es `https://ezewebstudio.com.ar/`.
+- `src/examples` es material optativo. Conserva sus utilidades en `src/components/ui`, `src/utils/contactUrls.js` y los estilos compartidos de ejemplos; no se importa desde la landing. Tailwind se usa en su soporte y en el CSS de las páginas estáticas.
 
-El Hero concentra el mayor impacto visual. Las secciones posteriores reducen la intensidad y priorizan claridad, contenido y respiración.
+## Referencias vigentes
 
-## Figma y producción
+- [Estado actual y límites de producción](docs/CURRENT_STATE.md)
+- [Handoff V3 en Figma](https://www.figma.com/design/aw1k9uSQJhmNGeODZY7BC3?node-id=356-84)
+- [QA de producción y SEO](docs/WEBSITE_V3_PRODUCTION_QA.md)
+- [Guías frontend](docs/FRONTEND_SKILLS.md)
+- [Privacidad y 404](docs/PRIVACY_AND_404.md), para el contrato de publicación.
 
-Figma es la fuente de verdad para:
-
-- composición;
-- geometría;
-- jerarquía;
-- tipografía;
-- spacing;
-- desktop;
-- mobile;
-- intención visual.
-
-Los efectos complejos de producción —shaders, glow avanzado, fondos animados, partículas o niebla— pueden resolverse con herramientas especializadas siempre que respeten el diseño aprobado.
-
-Ver `FRONTEND_AI_WORKFLOW.md` para el workflow completo.
-
-## Política de herramientas visuales
-
-**FREE / OPEN SOURCE FIRST.**
-
-No se compran planes Pro para resolver motion, backgrounds o efectos ornamentales cuando existe una alternativa gratuita/open source de calidad.
-
-Para el fondo animado del Hero, el orden de prueba actual es:
-
-1. React Bits — solo recursos FREE.
-2. ShaderGradient.
-3. Vanta.js.
-4. otras alternativas gratuitas/open source si hace falta.
-
-No se instalan todas las librerías candidatas. Primero se hace un spike técnico; después se incorpora únicamente la solución elegida.
-
-## Estado de producción
-
-Foundation V2 implementada en `feature/ews-v2-production`. `App` conserva una composición explícita con main y skip link; las secciones se incorporan en bloques posteriores autorizados. Tokens y tipografía provienen del Visual System aprobado, con Inter 4.1 autoalojada. Ver `docs/FOUNDATION.md` para el contrato y los pendientes.
-
-## Documentos importantes
-
-- `project-brief.md` — estado y dirección actual del proyecto.
-- `design-guidelines.md` — criterios de diseño y anti-genericismo.
-- `FRONTEND_AI_WORKFLOW.md` — workflow Figma → producción y estrategia de efectos.
-- `AGENTS.md` — reglas operativas para agentes de implementación.
-
-## Scripts
-
-- `npm run dev` — servidor de desarrollo.
-- `npm run lint` — ESLint.
-- `npm run build` — build de producción.
-- `npm run check` — lint + build.
-- `npm run preview` — preview local del build.
-
-## Regla de dependencias
-
-No agregar una librería por anticipación.
-
-Una dependencia nueva debe:
-
-1. resolver un problema concreto;
-2. superar una prueba técnica/visual;
-3. tener licencia compatible;
-4. justificar su coste de bundle y mantenimiento;
-5. quedar realmente utilizada en producción.
-
-## Validación antes de cerrar una sección
-
-- fidelidad a Figma;
-- desktop y mobile;
-- estados interactivos;
-- links / CTAs;
-- accesibilidad básica;
-- performance;
-- consola limpia;
-- `prefers-reduced-motion` cuando exista motion;
-- `npm run check`.
+La documentación de bloques V2, incluidos Hero Motion Lab, Proyectos/Embla, Desktop Fit y Editorial Motion, queda como referencia histórica. No describe el código activo de Website V3.

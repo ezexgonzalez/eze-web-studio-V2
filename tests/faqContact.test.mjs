@@ -1,7 +1,6 @@
-// QA-only DOM dependency outside the repository; same setup as carousel tests.
-// EWS_QA_JSDOM=/absolute/path/to/jsdom/lib/api.js node --test tests/faqContact.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { JSDOM } from 'jsdom'
 import { createServer } from 'vite'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -19,7 +18,6 @@ const approved = [
 ]
 
 test('V3 FAQ content, open state, ARIA and approved contact/nav destinations', async () => {
-  const { JSDOM } = await import(process.env.EWS_QA_JSDOM || 'jsdom')
   const dom = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true, url: 'http://localhost/' })
   const previous = new Map()
   for (const [key, value] of Object.entries({ window: dom.window, document: dom.window.document, navigator: dom.window.navigator, IS_REACT_ACT_ENVIRONMENT: true })) {
