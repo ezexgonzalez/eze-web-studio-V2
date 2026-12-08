@@ -4,7 +4,7 @@ import preview from '../../assets/v3/fitness.jpg'
 import plus from '../../assets/v3/plus.svg'
 import minus from '../../assets/v3/minus.svg'
 import { Action, Arrow, Label } from './primitives.jsx'
-import CyanPulse from './CyanPulse.jsx'
+import RippleOrb from './RippleOrb.jsx'
 import { Brand } from './Header.jsx'
 import { navigation } from './navigation.js'
 
@@ -27,7 +27,7 @@ export function Hero() {
   return (
     <section id="inicio" tabIndex={-1} className="v3-hero" aria-labelledby="v3-title">
       <div className="v3-wrap v3-hero-content">
-        <CyanPulse />
+        <RippleOrb />
         <Label>[ DISEÑO Y DESARROLLO WEB ]</Label>
         <h1 id="v3-title" className="v3-hero-title">
           <span>Webs que se<br className="v3-mobile-break" /> entienden.</span>

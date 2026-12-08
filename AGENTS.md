@@ -11,7 +11,7 @@ Este repositorio implementa la web oficial de **Eze Web Studio**. La rama de pre
 ## Código y controles
 
 - Conservar la composición explícita en `src/App.jsx`. Componentes y motion de la landing viven en `src/components/v3`; los ejemplos son optativos y no forman parte del bundle activo.
-- Conservar Dark Glass, Cyan Pulse, Reading Sequence, Lost Signal, White Bloom, teclado, navegación interna y movimiento reducido. El contenido debe seguir disponible sin JavaScript.
+- Conservar Dark Glass, Ripple Orb, Reading Sequence, Lost Signal, White Bloom, teclado, navegación interna y movimiento reducido. El contenido debe seguir disponible sin JavaScript.
 - Preservar prerender, Privacidad y 404 estáticas con `noindex`, URL canónica, imagen OG aprobada y el contrato HTTP de Cloudflare Pages.
 - Revisar imports y recursos antes de agregar o borrar código. No introducir dependencias sin una necesidad comprobada.
 
