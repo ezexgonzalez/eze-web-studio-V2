@@ -23,8 +23,11 @@ export default function CyanPulse() {
   const signature = useRef(null)
 
   useEffect(() => {
-    const element = signature.current
-    const hero = element.closest('.v3-hero')
+    const primary = signature.current
+    const compact = document.querySelector('.v3-pulse-compact')
+    const small = matchMedia('(width < 375px)')
+    let element = small.matches && compact ? compact : primary
+    const hero = primary.closest('.v3-hero')
     if (!hero || !window.IntersectionObserver || !window.matchMedia) return
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -63,20 +66,30 @@ export default function CyanPulse() {
       inView = entry.isIntersecting
       sync()
     })
+    function relocate() {
+      clear()
+      element = small.matches && compact ? compact : primary
+    }
     observer.observe(hero)
+    small.addEventListener('change', relocate)
     reduced.addEventListener('change', sync)
     document.addEventListener('visibilitychange', sync)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      small.removeEventListener('change', relocate)
       reduced.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
       clear()
     }
   }, [])
 
+  return <PulseMark markRef={signature} />
+}
+
+export function PulseMark({ compact = false, markRef }) {
   return (
-    <pre className="v3-pulse" aria-hidden="true" ref={signature}>
+    <pre className={compact ? "v3-pulse-compact" : "v3-pulse"} aria-hidden="true" ref={markRef}>
       {rows.map((row, y) => (
         <span className="v3-pulse-row" key={y}>
           {[...row].map((glyph, x) => glyph === ' ' ? glyph : (

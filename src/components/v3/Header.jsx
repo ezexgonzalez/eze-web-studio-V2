@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import symbol from '../../assets/v3/symbol.svg'
 import { getAnchorTop, navigation } from './navigation'
 import { Arrow } from './primitives.jsx'
+import { PulseMark } from './CyanPulse.jsx'
+import { createReadingExperience } from './readingExperience.js'
 
 export function Brand({ withName = false }) {
   return (
@@ -20,39 +22,6 @@ export default function Header() {
   const trigger = useRef(null)
   const panel = useRef(null)
   const releaseMenu = useRef(null)
-
-  useEffect(() => {
-    if (!window.IntersectionObserver || !window.ResizeObserver) return
-    let observer
-    const sync = () => {
-      observer?.disconnect()
-      const height = header.current.offsetHeight
-      const top = Math.round(height + (innerHeight - height) * .44)
-      const bottom = Math.max(0, innerHeight - top - 2)
-      const current = new Set()
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, intersectionRect }) => {
-          if (intersectionRect.height > 0) current.add(target)
-          else current.delete(target)
-        })
-        const section = [...current].find((target) => {
-          const rect = target.getBoundingClientRect()
-          return rect.top <= top + 1 && rect.bottom > top + 1
-        })?.id
-        setActive(navigation.some(({ id }) => id === section) ? section : '')
-      }, { rootMargin: `-${top}px 0px -${bottom}px 0px`, threshold: [0, 0.00001] })
-      document.querySelectorAll('#v3-content > section[id], .v3-footer').forEach((section) => observer.observe(section))
-    }
-    const resize = new ResizeObserver(sync)
-    resize.observe(header.current)
-    addEventListener('resize', sync)
-    sync()
-    return () => {
-      observer?.disconnect()
-      resize.disconnect()
-      removeEventListener('resize', sync)
-    }
-  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -100,14 +69,17 @@ export default function Header() {
   useEffect(() => {
     let settleTimer
     let scrolling = false
+    const reading = createReadingExperience(header.current, document.getElementById('v3-content'), setActive)
     const notify = (target) => document.dispatchEvent(new CustomEvent('v3:anchor-scroll', { detail: target }))
     function finish() {
       if (!scrolling) return
       clearTimeout(settleTimer)
       scrolling = false
+      reading.setNavigating(false)
       notify(null)
     }
     function onScroll() {
+      reading.schedule()
       if (!scrolling) return
       clearTimeout(settleTimer)
       settleTimer = setTimeout(finish, 120)
@@ -133,6 +105,7 @@ export default function Header() {
       const top = getAnchorTop(target, header.current)
       clearTimeout(settleTimer)
       scrolling = true
+      reading.setNavigating(true)
       notify(target)
       window.scrollTo({ top })
       settleTimer = setTimeout(finish, 160)
@@ -143,6 +116,7 @@ export default function Header() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       finish()
+      reading.destroy()
       document.removeEventListener('click', navigate)
       document.removeEventListener('scrollend', finish)
       window.removeEventListener('scroll', onScroll)
@@ -153,6 +127,7 @@ export default function Header() {
     <header className="v3-header" ref={header}>
       <div className="v3-wrap v3-header-row">
         <Brand />
+        <PulseMark compact />
         <nav className="v3-desktop-nav" aria-label="Navegación principal">
           {navigation.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>

@@ -15,6 +15,8 @@ const steps = [
   ['Se va', 'Puede irse sin haber encontrado lo que buscaba.'],
 ]
 
+const lostLine = "una consulta que no llega."
+
 const principles = [
   ['CLARIDAD', 'Tus productos y servicios se encuentran fácilmente.'],
   ['CONFIANZA', 'Tu negocio se presenta con una identidad propia.'],
@@ -61,9 +63,13 @@ export function Problem() {
             </li>
           ))}
         </ol>
-        <p className="v3-problem-result" data-reveal="type">
+        <p className="v3-problem-result">
           <span className="v3-label">Resultado posible:</span>
-          <em>una consulta que no llega.</em>
+          <em className="v3-lost-signal">
+            <span className="v3-signal-text">{lostLine}</span>
+            <span className="v3-signal-band v3-signal-band-upper" data-signal={lostLine} aria-hidden="true" />
+            <span className="v3-signal-band v3-signal-band-lower" data-signal={lostLine} aria-hidden="true" />
+          </em>
         </p>
       </div>
     </section>

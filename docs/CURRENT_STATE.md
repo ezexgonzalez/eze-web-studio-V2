@@ -6,6 +6,11 @@
 >
 > Última actualización: 15 de octubre de 2026 (Argentina);09G, contenido de Privacidad actualizado.
 
+## Website V3 — Interactive Experience Pass 03 (08/12/2026)
+
+- `website-v3` listo para revisión: dark glass sin cambios de altura y menú opaco, Reading Sequence + Editorial Focus, Lost Signal y White Bloom. Se conservan motion, Cyan Pulse y las correcciones de viewport. Sin merge ni despliegue.
+- Ver [implementación y QA](INTERACTIVE_EXPERIENCE_PASS_03.md).
+
 ## Website V3 — Viewport & Navigation Refinement (07/12/2026)
 
 - `website-v3` listo para revisión de Dirección. FAQ encuadrada por contenido real; Hero Mobile al viewport dinámico; Estudio Mobile con altura natural. Motion, Cyan Pulse, CTA, Estudio Desktop y resto del diseño conservados. Sin merge ni despliegue.
