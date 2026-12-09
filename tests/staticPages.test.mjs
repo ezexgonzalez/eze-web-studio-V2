@@ -87,11 +87,17 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
     assert.match(privacy.body.textContent, /Cloudflare Pages, plan Free/)
     assert.match(privacy.body.textContent, /verificación en dos pasos/)
     assert.match(privacy.body.textContent, /no garantiza la eliminación de registros o copias de seguridad/)
-    assert.match(privacy.body.textContent, /Esto no excluye la medición/)
+    assert.match(privacy.body.textContent, /Microsoft Clarity/)
+    assert.match(privacy.body.textContent, /grabaciones de sesión/)
+    assert(privacy.querySelector('[data-analytics-settings][hidden]'))
+    assert(home.querySelector('[data-analytics-banner][hidden]'))
+    assert(home.querySelector('#contacto[data-clarity-mask="true"]'))
+    assert(!home.querySelector('script[src*="clarity.ms"]'))
+    assert(!privacy.querySelector('script[src*="clarity.ms"]'))
     assert.equal(privacy.querySelector('meta[name="robots"]').content, 'noindex')
     assert.match(privacy.body.textContent, /Ley argentina 25\.326/)
     assert.equal(privacy.querySelector('a[href^="mailto:"]').href, 'mailto:ezewebstudio.dev@gmail.com')
-    assert.equal(privacy.querySelector('time').dateTime, '2026-10-15')
+    assert.equal(privacy.querySelector('time').dateTime, '2026-12-09')
     for (const path of ['/no-existe', '/carpeta/proyecto-inexistente?origen=test', '/assets/ausente.png']) {
       const missing = await load(path, 404)
       assert.equal(missing.querySelector('h1').textContent, 'Esta página no existe.')
@@ -105,7 +111,8 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
     const sourceSymbol = await readFile('src/assets/brand/ews-symbol.svg')
     for (const doc of [privacy, await load('/404.html', 200)]) {
       assert.equal(doc.querySelectorAll('h1').length, 1)
-      assert.equal(doc.querySelectorAll('script, form, canvas').length, 0)
+      assert.equal(doc.querySelectorAll('form, canvas').length, 0)
+      assert.equal(doc.querySelectorAll('script').length, doc === privacy ? 1 : 0)
       const symbol = doc.querySelector('.information-brand img')
       assert.deepEqual(Buffer.from(symbol.src.split(',')[1], 'base64'), sourceSymbol)
       assert.equal(doc.querySelector('.information-brand').getAttribute('aria-label'), 'Eze Web Studio — Inicio')
@@ -116,8 +123,10 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
         if (link.rel === 'stylesheet') {
           const css = await response.text()
           assert(!css.includes('@theme'))
-          assert(css.includes('--color-background:#050708'))
-          assert(css.includes('--font-sans:Inter') || css.includes('--font-sans:"Inter"'))
+          if (link.getAttribute('href').includes('/assets/information-pages-')) {
+            assert(css.includes('--color-background:#050708'))
+            assert(css.includes('--font-sans:Inter') || css.includes('--font-sans:"Inter"'))
+          }
           for (const [, url] of css.matchAll(/url\(([^)]+)\)/g)) {
             const font = await fetch(base + url.replaceAll('"', ''))
             assert.equal(font.status, 200)
@@ -167,7 +176,7 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
       assert(orb.querySelector('canvas'))
       assert(!orb.hasAttribute('data-state'))
     }
-    const mainStyles = await fetch(base + home.querySelector('link[rel="stylesheet"]').getAttribute('href'))
+    const mainStyles = await fetch(base + home.querySelector('link[rel="stylesheet"][href*="/assets/main-"]').getAttribute('href'))
     const fallback = (await mainStyles.text()).match(/url\(([^)]*ripple-still[^)]*\.png)\)/)
     assert(fallback, 'static Ripple fallback must ship with the prerender')
     const still = await fetch(base + fallback[1].replaceAll('"', ''))

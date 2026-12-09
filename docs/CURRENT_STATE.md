@@ -6,6 +6,11 @@
 >
 > Website V3: actualización del 8 de diciembre de 2026 (Argentina).
 
+## Website V3 — Microsoft Clarity (09/12/2026)
+
+- En revisión desde `clarity-consent`, sin merge ni publicación. Analítica opcional, limitada al dominio HTTPS de producción y a la landing. Anuncios denegados, retiro desde Privacidad y enmascaramiento explícito.
+- Ver [implementación y revisión de producción](CLARITY_CONSENT.md). Confirmar Consent Mode y Masking en el panel de Microsoft antes del lanzamiento.
+
 ## Website V3 — Ripple Orb
 
 - En `website-v3`, el Ripple de FabricKit reemplaza la firma Cyan Pulse del Hero y su variante compacta del header (<375px). Mide 96px en el Hero y 56px en el header compacto; es blanco en reposo y cyan solo al pasar el mouse. Rota cada 4 s: `thinking → searching → listening`. `listening` usa la simulación del motor, sin micrófono.

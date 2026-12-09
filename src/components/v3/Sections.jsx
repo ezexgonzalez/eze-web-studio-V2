@@ -209,7 +209,7 @@ export function FAQ() {
 
 export function Contact() {
   return (
-    <section id="contacto" tabIndex={-1} className="v3-contact" aria-labelledby="v3-contact-title">
+    <section id="contacto" data-clarity-mask="true" tabIndex={-1} className="v3-contact" aria-labelledby="v3-contact-title">
       <div className="v3-wrap v3-contact-layout v3-edged">
         <Label>Contacto</Label>
         <div className="v3-contact-intro" data-reveal="contact">
@@ -235,7 +235,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="v3-footer v3-alt">
+    <footer className="v3-footer v3-alt" data-clarity-mask="true">
       <div className="v3-wrap v3-footer-inner v3-edged">
         <Brand withName />
         <nav className="v3-footer-nav" aria-label="Navegación del pie">
