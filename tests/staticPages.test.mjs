@@ -161,9 +161,18 @@ test('static privacy/404 pages, actual preview statuses, assets and Footer home/
     const photo = await fetch(base + home.querySelector('.v3-project-photo img').getAttribute('src'))
     assert.equal(photo.status, 200)
     assert.deepEqual(Buffer.from(await photo.arrayBuffer()), await readFile('src/assets/v3/fitness.jpg'))
-    const pulse = home.querySelector('.v3-pulse')
-    assert.equal(pulse.getAttribute('aria-hidden'), 'true')
-    assert.equal(new Set([...pulse.querySelectorAll('[data-ring]')].map((e) => e.dataset.ring)).size, 9)
+    for (const selector of ['main .v3-ripple', 'header .v3-ripple-compact']) {
+      const orb = home.querySelector(selector)
+      assert.equal(orb.getAttribute('aria-hidden'), 'true')
+      assert(orb.querySelector('canvas'))
+      assert(!orb.hasAttribute('data-state'))
+    }
+    const mainStyles = await fetch(base + home.querySelector('link[rel="stylesheet"]').getAttribute('href'))
+    const fallback = (await mainStyles.text()).match(/url\(([^)]*ripple-still[^)]*\.png)\)/)
+    assert(fallback, 'static Ripple fallback must ship with the prerender')
+    const still = await fetch(base + fallback[1].replaceAll('"', ''))
+    assert.equal(still.status, 200)
+    assert.match(still.headers.get('content-type'), /^image\/png/)
     const config = JSON.parse(await readFile('vercel.json', 'utf8'))
     assert.deepEqual(config, { cleanUrls: true })
   } finally {

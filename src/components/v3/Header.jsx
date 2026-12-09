@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import symbol from '../../assets/v3/symbol.svg'
 import { getAnchorTop, navigation } from './navigation'
 import { Arrow } from './primitives.jsx'
-import { PulseMark } from './CyanPulse.jsx'
+import RippleOrb from './RippleOrb.jsx'
 import { createReadingExperience } from './readingExperience.js'
 
 export function Brand({ withName = false }) {
@@ -127,7 +127,7 @@ export default function Header() {
     <header className="v3-header" ref={header}>
       <div className="v3-wrap v3-header-row">
         <Brand />
-        <PulseMark compact />
+        <RippleOrb compact />
         <nav className="v3-desktop-nav" aria-label="Navegación principal">
           {navigation.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
