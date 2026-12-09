@@ -8,7 +8,7 @@
 
 ## Website V3 — Ripple Orb
 
-- En `website-v3`, el Ripple de FabricKit reemplaza la firma Cyan Pulse del Hero y su variante compacta del header (<375px). Mantiene el acento cyan y rota cada 4 s: `thinking → searching → listening`. `listening` usa la simulación del motor, sin micrófono.
+- En `website-v3`, el Ripple de FabricKit reemplaza la firma Cyan Pulse del Hero y su variante compacta del header (<375px). Mide 96px en el Hero y 56px en el header compacto; es blanco en reposo y cyan solo al pasar el mouse. Rota cada 4 s: `thinking → searching → listening`. `listening` usa la simulación del motor, sin micrófono.
 - Motor Canvas 2D oficial (MIT, revisión `9dd4cd0`), sin dependencias nuevas. Pausa fuera del Hero/en pestaña oculta y usa un fotograma estático ante movimiento reducido, sin JS o sin Canvas 2D.
 
 ## Website V3 — Production Cleanup & SEO (08/12/2026)

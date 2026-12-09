@@ -34,7 +34,7 @@ export default function RippleOrb({ compact = false }) {
         return
       }
       const state = modes[mode]
-      if (!engine) engine = new Ripple(root, { state, size: compact ? 52 : 60 })
+      if (!engine) engine = new Ripple(root, { state, size: compact ? 56 : 96 })
       else engine.set({ state, paused: false })
 
       timer = setInterval(() => {
