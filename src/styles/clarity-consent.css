@@ -1,0 +1,40 @@
+.analytics-banner {
+  position: fixed;
+  z-index: 7;
+  inset-inline-start: max(16px, env(safe-area-inset-left));
+  inset-block-start: calc(100dvh - max(16px, env(safe-area-inset-bottom)));
+  translate: 0 -100%;
+  width: min(calc(100dvw - 32px), 368px);
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - 112px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #424242;
+  background: #111;
+  color: #f2f2f2;
+  font: 400 .875rem/1.5 "Inter", sans-serif;
+}
+
+.analytics-banner h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+.analytics-banner p { margin: 8px 0; }
+.analytics-banner a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.analytics-banner [data-analytics-status]:empty { margin: 0; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.analytics-actions button {
+  appearance: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #888;
+  background: #080808;
+  color: #f2f2f2;
+  font: 600 .8125rem/1.4 "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.analytics-actions button:hover { background: #222; }
+.analytics-banner :focus-visible, .analytics-actions button:focus-visible {
+  outline: 2px solid #59e3ff;
+  outline-offset: 2px;
+}

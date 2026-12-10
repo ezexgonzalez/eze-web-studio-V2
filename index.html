@@ -67,6 +67,16 @@
       }
     </script>
     <div id="root"></div>
+    <aside class="analytics-banner" data-analytics-banner data-clarity-mask="true" aria-labelledby="analytics-title" hidden>
+      <h2 id="analytics-title">Analítica opcional</h2>
+      <p>Con tu permiso, Microsoft Clarity usa cookies y grabaciones de sesión para ayudarnos a mejorar el sitio. <a href="/privacidad#preferencias-analitica">Política de privacidad</a>.</p>
+      <p data-analytics-status role="status"></p>
+      <div class="analytics-actions">
+        <button type="button" data-analytics-choice="denied">Rechazar</button>
+        <button type="button" data-analytics-choice="granted">Aceptar</button>
+      </div>
+    </aside>
     <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/clarity-consent.js"></script>
   </body>
 </html>

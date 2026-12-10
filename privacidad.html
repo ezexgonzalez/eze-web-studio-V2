@@ -23,7 +23,7 @@
     </header>
     <main class="privacy-content" id="contenido" tabindex="-1">
       <h1>Política de privacidad</h1>
-      <p class="information-updated">Última actualización: <time datetime="2026-10-15">15 de octubre de 2026</time>.</p>
+      <p class="information-updated">Última actualización: <time datetime="2026-12-09">9 de diciembre de 2026</time>.</p>
 
       <section aria-labelledby="responsable">
         <h2 id="responsable">Responsable y contacto</h2>
@@ -41,9 +41,22 @@
       </section>
       <section aria-labelledby="sitio">
         <h2 id="sitio">Sitio y servicios de terceros</h2>
-        <p>El sitio es estático, desarrollado con React y Vite, y no tiene formularios, cuentas de usuario, backend propio ni cobros automáticos. El código del sitio no incorpora herramientas propias de analítica ni píxeles publicitarios. Esto no excluye la medición que el proveedor técnico pueda realizar según la configuración del servicio. Las fuentes y las imágenes se sirven desde archivos del sitio.</p>
+        <p>El sitio es estático, desarrollado con React y Vite, y no tiene formularios, cuentas de usuario, backend propio ni cobros automáticos. El sitio no incorpora píxeles publicitarios. Las fuentes y las imágenes se sirven desde archivos del sitio.</p>
         <p>Los enlaces a WhatsApp, Instagram, el correo y las demos te llevan a servicios externos. Cada proveedor trata los datos según sus propias políticas. El proceso de trabajo prevé usar Google Drive y Docs para propuestas y documentación.</p>
         <p>El sitio está alojado en Cloudflare Pages, plan Free. Cloudflare puede tratar datos técnicos, como la dirección IP y la información de las solicitudes, de acuerdo con la configuración del servicio y sus políticas. El tratamiento y la eventual transferencia internacional de datos por parte de los proveedores están sujetos a sus condiciones y políticas aplicables.</p>
+      </section>
+      <section id="preferencias-analitica" aria-labelledby="analitica">
+        <h2 id="analitica">Analítica opcional y cookies</h2>
+        <p>Si aceptás, usamos Microsoft Clarity en la página de inicio para entender cómo se usa el sitio y mejorar su diseño y navegación. Microsoft recibe datos técnicos y de uso, como información del navegador, visitas, clics y desplazamientos, y genera estadísticas, mapas de calor y grabaciones de sesión que reconstruyen la interacción con la página. El sitio indica a Clarity que enmascare el contenido de las zonas de contacto y preferencias.</p>
+        <p>Clarity puede usar cookies de analítica, como <code>_clck</code> para recordar un identificador y <code>_clsk</code> para agrupar las visitas de una sesión. Mantenemos denegado el permiso de almacenamiento publicitario. Microsoft procesa datos como proveedor externo según su <a href="https://privacy.microsoft.com/es-es/privacystatement">declaración de privacidad</a> y documenta <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list">las cookies de Clarity</a>.</p>
+        <p>Si rechazás o no elegís, el código del sitio no carga Clarity. Guardamos tu elección en el navegador para respetarla. Podés cambiarla abajo en cualquier momento; retirarla detiene la recopilación desde el sitio, sin borrar datos ya enviados.</p>
+        <div data-analytics-settings hidden>
+          <p data-analytics-status role="status"></p>
+          <div class="analytics-actions">
+            <button type="button" data-analytics-choice="denied">Desactivar analítica</button>
+            <button type="button" data-analytics-choice="granted">Aceptar analítica</button>
+          </div>
+        </div>
       </section>
       <section aria-labelledby="conservacion">
         <h2 id="conservacion">Conservación y seguridad</h2>
@@ -57,5 +70,6 @@
       </section>
     </main>
     <footer class="information-footer">© 2026 Eze Web Studio</footer>
+    <script type="module" src="/src/clarity-consent.js"></script>
   </body>
 </html>
